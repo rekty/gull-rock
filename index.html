@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>Gull Rock — write one rule, watch a tiny island live with it</title>
+        <meta
+            name="description"
+            content="Post a rule for Gull Rock, a tiny island town of five residents. Watch their moods, four town meters and the unexpected side effects change each week. Keep, change or repeal the rule as you go."
+        />
+        <link rel="stylesheet" href="style.css" />
+    </head>
+    <body data-phase="ready">
+        <header class="top">
+            <div class="top-inner">
+                <a class="brand" href="./">
+                    <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
+                        <path d="M6 34h28" stroke="#22302f" stroke-width="3" stroke-linecap="round" />
+                        <path d="M14 34l3-22h6l3 22z" fill="#f7f1e1" stroke="#22302f" stroke-width="2.5" stroke-linejoin="round" />
+                        <rect x="17" y="15" width="6" height="7" fill="#e76f51" />
+                        <rect x="14" y="26" width="12" height="8" fill="#e76f51" />
+                        <path d="M17 12h6v-3h-6z" fill="#f4a261" stroke="#22302f" stroke-width="2" />
+                        <path d="M20 9l13-4M20 9l-13-4" stroke="#f4a261" stroke-width="2.5" stroke-linecap="round" />
+                    </svg>
+                    Gull Rock <span>rule game</span>
+                </a>
+                <polli-connect budget="5" expiry="7" models="text"></polli-connect>
+            </div>
+        </header>
+
+        <main class="wrap">
+            <section class="hero">
+                <p class="eyebrow">A tiny island town, one rule at a time</p>
+                <h1>Write one rule. Watch the island live with it.</h1>
+                <p class="lede">
+                    Gull Rock has five residents, four town meters and one rule-maker:
+                    you. Post a rule for the week. See who thrives, who grumbles, and
+                    what side effect nobody expected. Keep it, change it, or repeal it
+                    as you go.
+                </p>
+            </section>
+
+            <section class="town-card" aria-label="Town pulse and residents">
+                <div class="meters">
+                    <div class="section-head">
+                        <h2>Town pulse</h2>
+                        <span id="week-chip" class="week-chip">Week 1 of 6</span>
+                    </div>
+                    <div class="meter-grid">
+                        <div class="meter" data-meter="trust">
+                            <div class="meter-row">
+                                <span class="meter-name">Trust</span>
+                                <span class="meter-val" id="val-trust">5</span>
+                            </div>
+                            <div class="bar"><span id="bar-trust" style="width: 50%"></span></div>
+                            <p class="meter-desc">Belief in the rule-maker</p>
+                        </div>
+                        <div class="meter" data-meter="larder">
+                            <div class="meter-row">
+                                <span class="meter-name">Larder</span>
+                                <span class="meter-val" id="val-larder">5</span>
+                            </div>
+                            <div class="bar"><span id="bar-larder" style="width: 50%"></span></div>
+                            <p class="meter-desc">Food and supplies</p>
+                        </div>
+                        <div class="meter" data-meter="calm">
+                            <div class="meter-row">
+                                <span class="meter-name">Calm</span>
+                                <span class="meter-val" id="val-calm">5</span>
+                            </div>
+                            <div class="bar"><span id="bar-calm" style="width: 50%"></span></div>
+                            <p class="meter-desc">Peace and rest</p>
+                        </div>
+                        <div class="meter" data-meter="spark">
+                            <div class="meter-row">
+                                <span class="meter-name">Spark</span>
+                                <span class="meter-val" id="val-spark">5</span>
+                            </div>
+                            <div class="bar"><span id="bar-spark" style="width: 50%"></span></div>
+                            <p class="meter-desc">Fun and new ideas</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="residents">
+                    <div class="section-head">
+                        <h2>Residents</h2>
+                        <span class="hint">moods change each week</span>
+                    </div>
+                    <ul id="resident-list" class="resident-list"></ul>
+                </div>
+            </section>
+
+            <div class="layout">
+                <section class="desk" aria-label="Council desk">
+                    <div class="rule-box">
+                        <div class="rule-head">
+                            <h2 id="rule-title">Post a rule for Week 1</h2>
+                            <p id="active-rule-line" class="active-rule">
+                                No rule in force. Gull Rock runs on habit this week.
+                            </p>
+                        </div>
+                        <form id="rule-form" novalidate>
+                            <label class="sr-only" for="rule-input">Your rule for Gull Rock</label>
+                            <textarea
+                                id="rule-input"
+                                rows="2"
+                                maxlength="140"
+                                placeholder="e.g. Every boat must ring the harbor bell twice before docking."
+                                required
+                            ></textarea>
+                            <div id="chips" class="chips" aria-label="Rule ideas"></div>
+                            <p id="rule-status" class="status" aria-live="polite"></p>
+                            <div class="actions">
+                                <button id="post-btn" class="primary" type="submit">
+                                    Post rule for Week 1
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <div id="gazette" class="gazette" hidden>
+                        <div class="gazette-masthead">
+                            <span>The Gull Rock Gazette</span>
+                            <span id="gazette-week">Week 1</span>
+                        </div>
+                        <div id="gazette-thinking" class="thinking" hidden>
+                            <span class="spinner" aria-hidden="true"></span>
+                            <span id="thinking-text">The island is living with your rule…</span>
+                        </div>
+                        <div id="gazette-error" class="error-box" hidden>
+                            <p>The tide swallowed this week's paper.</p>
+                            <button id="retry-btn" class="ghost" type="button">Try this week again</button>
+                        </div>
+                        <div id="gazette-body" hidden>
+                            <p id="gazette-rule" class="gazette-rule"></p>
+                            <h2 id="headline" class="headline"></h2>
+                            <div class="side-effect">
+                                <span>Unexpected side effect</span>
+                                <p id="side-effect-text"></p>
+                            </div>
+                            <div id="reactions" class="reactions"></div>
+                            <p id="pulse-shift" class="pulse-shift"></p>
+                        </div>
+                        <p id="gazette-status" class="status" aria-live="polite"></p>
+                        <div id="after-actions" class="actions" hidden>
+                            <button id="keep-btn" class="primary" type="button">Keep it for next week</button>
+                            <button id="repeal-btn" class="ghost" type="button">Repeal it</button>
+                            <button id="new-btn" class="ghost" type="button">Try a new rule</button>
+                        </div>
+                        <div id="season-end" class="season-end" hidden>
+                            <h3>Six weeks done — the season is over.</h3>
+                            <p id="season-summary"></p>
+                            <button id="restart-btn" class="primary" type="button">Start a new season</button>
+                        </div>
+                    </div>
+                </section>
+
+                <aside class="side">
+                    <div class="side-card">
+                        <h2>Week log</h2>
+                        <p class="side-note">
+                            A rule stays in force every week until you change it or
+                            repeal it.
+                        </p>
+                        <ol id="history" class="history">
+                            <li class="history-empty">No weeks yet. Post your first rule.</li>
+                        </ol>
+                    </div>
+                    <div class="side-card tip-card">
+                        <h2>How a week works</h2>
+                        <ol class="tips">
+                            <li>Post one rule for the whole island.</li>
+                            <li>The five residents react and the four meters move.</li>
+                            <li>Keep the rule, change it, or repeal it for next week.</li>
+                            <li>Play six weeks, then start a new season.</li>
+                        </ol>
+                    </div>
+                </aside>
+            </div>
+        </main>
+
+        <footer class="footer">
+            <span>A small island, a big pile of opinions.</span>
+            <a href="https://pollinations.ai/?ref=gull-rock">Built with Pollinations</a>
+            <a href="https://github.com/pollinations/pollinations/issues/24033">Quest #24033</a>
+        </footer>
+
+        <script src="https://cdn.jsdelivr.net/npm/@pollinations/ui@0.1.0-alpha.20/dist/connect.js" defer></script>
+        <script src="app.js" defer></script>
+    </body>
+</html>
